@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Surprise</title>
+
+<style>
+* {
+    margin: 100;
+    padding: 100;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #fce4ec, #f8bbd0, #fce4ec);
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+}
+
+.card {
+    background: #fffafa;
+    width: 90%;
+    max-width: 420px;
+    padding: 45px 25px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 35px rgba(180, 80, 120, 0.15);
+    animation: appear 2s ease;
+    z-index: 2;
+}
+
+h1 {
+    color: #e75480;
+    font-size: 28px;
+    margin-bottom: 18px;
+}
+
+p {
+    color: #777;
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+button {
+    background: #e75480;
+    color: white;
+    border: none;
+    padding: 13px 28px;
+    border-radius: 30px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #d6336c;
+    transform: scale(1.08);
+}
+
+.heart {
+    position: absolute;
+    bottom: -30px;
+    color: #e75480;
+    animation: float 6s linear infinite;
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#message {
+    transition: opacity 0.3s;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1 id="title">konnichiwa Vine! 💗</h1>
+
+    <p id="message">
+        I have something special for you.
+        Are you ready for a little surprise?
+    </p>
+
+    <button id="nextButton" onclick="nextMessage()">
+        Click Me 💌
+    </button>
+</div>
+
+<script>
+const birthdayName = " Vine ";
+
+const messages = [
+    {
+        title: "Hello, " + birthdayName + "! 💕",
+        text: "Today is not just an ordinary day. Do you know why?"
+    },
+    {
+        title: "A Special Day! 🌷",
+        text: "Because someone as wonderful as you was born today."
+    },
+    {
+        title: "You Deserve It! 🥰",
+        text: "I hope your day is filled with happiness, laughter, and love."
+    },
+    {
+        title: "Always Remember 💖",
+        text: "You are special, appreciated, and loved more than you know."
+    },
+    {
+        title: "Make a Wish! 🎂",
+        text: "Close your eyes, make a wish, and believe that beautiful things are coming."
+    },
+    {
+        title: "HAPPY BIRTHDAY! 🎉",
+        text: " Gusto ko lang sabihin na Happy birthday at sana more blessings to come sayo, pati na din sa family mo, basta andito lang kami nila ate nik at ang tropa, basta enjoy mo ang araw mo Salamat 💗"
+    }
+];
+
+let current = 0;
+
+function nextMessage() {
+    const title = document.getElementById("title");
+    const message = document.getElementById("message");
+    const button = document.getElementById("nextButton");
+
+    title.style.opacity = 0;
+    message.style.opacity = 0;
+
+    setTimeout(() => {
+        title.innerText = messages[current].title;
+        message.innerText = messages[current].text;
+
+        title.style.opacity = 1;
+        message.style.opacity = 1;
+
+        current++;
+
+        if (current === messages.length) {
+            button.innerText = "Rewind 💗";
+            button.onclick = () => location.reload();
+            createHearts();
+        }
+    }, 300);
+}
+
+function createHearts() {
+    for (let i = 0; i < 35; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "♥";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (15 + Math.random() * 25) + "px";
+        heart.style.animationDuration = (3 + Math.random() * 5) + "s";
+        document.body.appendChild(heart);
+    }
+}
+</script>
+
+</body>
+</html>
